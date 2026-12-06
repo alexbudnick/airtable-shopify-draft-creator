@@ -110,7 +110,13 @@ export function textToShopifyHtml(text) {
     .replace(/>/g, "&gt;");
   return escaped
     .split(/\n{2,}/)
-    .map(block => `<p>${block.replace(/\n/g, "<br>")}</p>`)
+    .map((block, index) => {
+      const paragraph = block.replace(/\n/g, "<br>");
+      if (index === 0 && block.startsWith("This unit was made in Japan for the Japanese market and designed to be used with 100 volt power.")) {
+        return `<p><strong>${paragraph}</strong></p>`;
+      }
+      return `<p>${paragraph}</p>`;
+    })
     .join("\n");
 }
 
